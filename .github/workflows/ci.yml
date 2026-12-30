@@ -1,0 +1,27 @@
+# GitHub Actions: runs ShopEase's checks on every pull request and on main.
+# A pull request shows a green tick only when tests, lint and build all pass.
+# The database checks (npm run db:check) are not run here: they need DATABASE_URL,
+# a secret that stays with the human who runs migrations.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build

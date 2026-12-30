@@ -1,0 +1,16 @@
+# Installed packages (re-created by `npm install`)
+node_modules/
+
+# Build output (re-created by `npm run build`)
+dist/
+
+# Secret environment values — NEVER commit these
+.env
+.env.*
+!.env.example
+
+# Editor / OS files
+.DS_Store
+*.log
+.vscode/*
+!.vscode/extensions.json

@@ -1,0 +1,220 @@
+/* ---------- Breadcrumb ---------- */
+
+.breadcrumb ol {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.breadcrumb li + li::before {
+  content: '›';
+  color: #9ca3af;
+}
+
+.breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.breadcrumb [aria-current='page'] {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* ---------- Main product area ---------- */
+
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-7);
+  margin-top: var(--space-5);
+}
+
+.details__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 1 / 0.85;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #eef4ff 0%, #d9e7ff 100%);
+}
+
+/* Soft blue circle behind the product, like the design */
+.details__media::before {
+  content: '';
+  position: absolute;
+  right: -12%;
+  top: -18%;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #bcd5ff 0%, #8fb7ff 75%);
+  opacity: 0.7;
+}
+
+.details__image {
+  position: relative;
+  width: 78%;
+  max-width: 440px;
+  height: auto;
+  filter: drop-shadow(0 16px 20px rgba(15, 23, 42, 0.18));
+}
+
+.details__category {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.details__category:hover {
+  text-decoration: underline;
+}
+
+.details__name {
+  margin-top: var(--space-3);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.details__price {
+  margin-top: var(--space-3);
+  color: var(--color-primary);
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+/* Availability label with a coloured dot */
+.stock {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  font-weight: 700;
+}
+
+.stock::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.stock--success {
+  color: var(--color-success);
+}
+
+.stock--warning {
+  color: #b45309;
+}
+
+.stock--danger {
+  color: var(--color-danger);
+}
+
+.details__description {
+  max-width: 60ch;
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+}
+
+.details__buy {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.details__qty {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+}
+
+.details__qty-label {
+  font-weight: 800;
+  color: var(--color-heading);
+}
+
+.details__qty-hint {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.details__add {
+  width: 100%;
+  max-width: 380px;
+  min-height: 56px;
+  font-size: var(--text-lg);
+}
+
+.details__unavailable {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: #fef2f2;
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+.details__unavailable svg {
+  flex-shrink: 0;
+}
+
+.related {
+  margin-top: var(--space-7);
+}
+
+@media (max-width: 899px) {
+  .details {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .details__add {
+    max-width: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .details__price {
+    font-size: 1.75rem;
+  }
+
+  .details__description {
+    font-size: var(--text-base);
+  }
+}

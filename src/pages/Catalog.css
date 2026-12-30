@@ -1,0 +1,144 @@
+.catalog {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.catalog__filters-toggle {
+  display: none;
+}
+
+.catalog__sidebar {
+  position: sticky;
+  top: calc(var(--header-height) + 64px);
+}
+
+.catalog__results {
+  scroll-margin-top: 140px; /* keeps the heading visible under the sticky header after paging */
+}
+
+.catalog__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+}
+
+.catalog__count {
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+  font-weight: 500;
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sort__label {
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.sort__select {
+  height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------- Filter chips ---------- */
+
+.chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid #cddcfb;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: #dbe7ff;
+}
+
+.chips__clear {
+  min-height: 36px;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.catalog__content {
+  margin-top: var(--space-5);
+}
+
+/* ---------- Tablet & phone: filters collapse behind a button ---------- */
+
+@media (max-width: 899px) {
+  .catalog {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .catalog__filters-toggle {
+    display: inline-flex;
+    justify-self: start;
+  }
+
+  .catalog__sidebar {
+    position: static;
+    display: none;
+  }
+
+  .catalog__sidebar.is-open {
+    display: block;
+  }
+}
+
+@media (max-width: 639px) {
+  .catalog {
+    margin-top: var(--space-5);
+  }
+
+  .catalog__toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sort,
+  .sort__select {
+    width: 100%;
+  }
+
+  .sort__select {
+    flex: 1;
+  }
+}

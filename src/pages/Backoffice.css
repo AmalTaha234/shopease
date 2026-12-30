@@ -1,0 +1,460 @@
+/* Shared by the staff and admin pages (src/pages/staff, src/pages/admin). */
+.backoffice {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.backoffice--center {
+  display: grid;
+  place-items: center;
+  min-height: 70vh;
+}
+
+.backoffice__head {
+  margin-bottom: var(--space-5);
+}
+
+.backoffice__head h1 {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+}
+
+.backoffice__head p {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+}
+
+.backoffice__card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.backoffice__card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.backoffice__card-head h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-lg);
+}
+
+.backoffice__card-head h2 svg {
+  color: var(--color-accent);
+}
+
+.backoffice__link {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.backoffice__link:hover {
+  text-decoration: underline;
+}
+
+.backoffice__muted {
+  color: var(--color-text-muted);
+}
+
+/* ---------- Numbers at the top of the dashboard ---------- */
+.backoffice__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--space-4);
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.backoffice__stat {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  list-style: none;
+}
+
+.backoffice__stat-icon {
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-soft);
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.backoffice__stat-value {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-heading);
+}
+
+.backoffice__stat-label {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* A number that needs work (orders waiting to pack or ship) turns orange. */
+.backoffice__stat--waiting {
+  border-color: #fdba74;
+  background: var(--color-accent-soft);
+}
+
+.backoffice__stat--waiting .backoffice__stat-icon {
+  background: var(--color-accent-strong);
+  color: #fff;
+}
+
+/* ---------- Low stock ---------- */
+.backoffice__panel {
+  margin-bottom: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+}
+
+.backoffice__low-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.backoffice__low-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-subtle);
+  font-weight: 600;
+}
+
+/* ---------- Tables ---------- */
+.backoffice__table-wrap {
+  overflow-x: auto;
+}
+
+.backoffice__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.backoffice__table caption {
+  padding: var(--space-4) var(--space-4) var(--space-2);
+  font-weight: 800;
+  font-size: var(--text-lg);
+  text-align: left;
+  color: var(--color-heading);
+}
+
+.backoffice__table th,
+.backoffice__table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.backoffice__table th {
+  background: var(--color-subtle);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.backoffice__table td[data-label='Order'],
+.backoffice__table td[data-label='Date'],
+.backoffice__table td[data-label='Total'] {
+  white-space: nowrap;
+}
+
+.backoffice__table .btn {
+  white-space: nowrap;
+}
+
+.backoffice__table td[data-label='Items'] {
+  min-width: 170px;
+}
+
+.backoffice__table td[data-label='On sale'] .backoffice__status {
+  text-transform: none;
+}
+
+.backoffice__table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.backoffice__table tbody tr:hover {
+  background: #fafbfe;
+}
+
+.backoffice__sub {
+  display: block;
+  color: var(--color-text-muted);
+}
+
+.backoffice__num {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.backoffice__product {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: 600;
+}
+
+.backoffice__product img {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--color-subtle);
+  object-fit: contain;
+}
+
+.backoffice__name {
+  font-weight: 600;
+}
+
+.backoffice__count {
+  display: inline-block;
+  min-width: 2.5rem;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-subtle);
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.backoffice__count--low {
+  background: #fee2e2;
+  color: var(--color-danger);
+}
+
+.backoffice__row-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.backoffice__number {
+  width: 5.5rem;
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.backoffice__number:focus {
+  border-color: var(--color-primary);
+}
+
+.backoffice__money {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.backoffice__search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-4) var(--space-4) 0;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  max-width: 360px;
+}
+
+.backoffice__search input {
+  flex: 1;
+  min-height: 40px;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+}
+
+.backoffice__search input:focus {
+  outline: none;
+}
+
+.backoffice__search:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.backoffice__none {
+  padding: var(--space-4);
+}
+
+/* ---------- Order status ---------- */
+.backoffice__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.backoffice__status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.backoffice__status--placed { background: #fff1e6; color: #9a3412; }
+.backoffice__status--packed { background: #e8f0ff; color: #1e40af; }
+.backoffice__status--shipped { background: #ede9fe; color: #5b21b6; }
+.backoffice__status--delivered { background: #dcfce7; color: #166534; }
+.backoffice__status--cancelled { background: #f1f5f9; color: #475569; }
+
+.backoffice__low {
+  font-weight: 800;
+  color: var(--color-danger);
+}
+
+.backoffice__message {
+  flex-basis: 100%;
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-success);
+}
+
+.backoffice__message--error {
+  color: var(--color-danger);
+}
+
+/* ---------- Sign-in ---------- */
+.backoffice__signin {
+  width: 100%;
+  max-width: 420px;
+  padding: var(--space-6);
+}
+
+.backoffice__signin h1 {
+  margin-top: var(--space-5);
+  font-size: var(--text-xl);
+}
+
+.backoffice__signin > .backoffice__muted {
+  margin: var(--space-1) 0 var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.backoffice__wide {
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+/* Phones: each table row becomes a card, so staff can update stock on the shop floor (FR-07). */
+@media (max-width: 639px) {
+  .backoffice__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .backoffice__table tr {
+    display: block;
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .backoffice__table td {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border-bottom: 0;
+  }
+
+  .backoffice__table td[data-label]::before {
+    content: attr(data-label);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .backoffice__table td[data-label='Product']::before {
+    content: none;
+  }
+
+  .backoffice__search {
+    max-width: none;
+  }
+
+  .backoffice__sub {
+    display: inline;
+    margin-left: 6px;
+  }
+
+  .backoffice__stats {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+  }
+
+  .backoffice__stat {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-2);
+    padding: var(--space-3);
+  }
+
+  .backoffice__stat-icon {
+    grid-row: auto;
+    width: 36px;
+    height: 36px;
+  }
+
+  .backoffice__stat-value {
+    font-size: var(--text-xl);
+  }
+
+  .backoffice__table td[data-label='Next step'] .backoffice__row-form {
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <ellipse cx="200" cy="350" rx="130" ry="16" fill="#0F172A" fill-opacity="0.08"/>
+    <path d="M100 255 C100 120 300 120 300 255 Z" fill="#1E3A8A" stroke="#152961" stroke-width="3"/>
+    <path d="M200 140 V255" stroke="#4b61a1" stroke-width="3"/>
+    <path d="M240 255 Q345 250 340 285 Q300 300 200 270 Z" fill="#1a3175" stroke="#152961" stroke-width="3"/>
+    <circle cx="200" cy="132" r="9" fill="#182e6e"/>
+    <text x="165" y="225" font-family="Georgia, serif" font-size="56" font-style="italic" font-weight="700" fill="#FFFFFF">S</text>
+</svg>

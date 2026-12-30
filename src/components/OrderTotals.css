@@ -1,0 +1,48 @@
+.totals__list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.totals__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.totals__row dt {
+  color: var(--color-text);
+}
+
+.totals__row dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.totals__free {
+  color: var(--color-success);
+}
+
+.totals__row--total {
+  margin-top: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.totals__row--total dt,
+.totals__row--total dd {
+  color: var(--color-heading);
+  font-size: var(--text-xl);
+  font-weight: 800;
+}
+
+.totals__hint {
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}

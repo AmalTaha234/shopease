@@ -1,0 +1,104 @@
+/* The staff and admin frame: side menu on the left, the page on a soft grey background. */
+.bo-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-subtle);
+}
+
+.bo-shell__body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 264px 1fr;
+}
+
+.bo-shell__body--plain {
+  grid-template-columns: 1fr;
+}
+
+.bo-shell__side {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  height: calc(100vh - 34px); /* the demo strip above is 34px tall */
+  padding: var(--space-5) var(--space-4);
+  border-right: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.bo-shell__brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-inline: var(--space-2);
+}
+
+.bo-shell__tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.bo-shell__main {
+  min-width: 0;
+  padding: var(--space-6) clamp(var(--space-4), 4vw, var(--space-7));
+}
+
+.bo-shell__main:focus {
+  outline: none;
+}
+
+/* Phones and small tablets: logo and account on one line, the menu as a row of tabs below. */
+@media (max-width: 899px) {
+  .bo-shell__body {
+    grid-template-columns: 1fr;
+  }
+
+  .bo-shell__side {
+    position: static;
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 'brand account' 'links links';
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4) 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .bo-shell__brand {
+    grid-area: brand;
+    padding: 0;
+  }
+
+  .bo-shell__tag {
+    display: none;
+  }
+
+  .bo-shell__main {
+    padding: var(--space-5) var(--space-4);
+  }
+}
+
+/* Small buttons for the menu and table rows. "Ghost" is a quiet button: it turns blue when there is something to save. */
+.bo-shell .btn--sm {
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.bo-shell .btn--ghost {
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.bo-shell .btn--ghost:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}

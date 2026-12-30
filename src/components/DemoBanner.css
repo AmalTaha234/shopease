@@ -1,0 +1,19 @@
+.demo-banner {
+  background: var(--color-primary-dark);
+  color: #fff;
+  font-size: 0.8125rem;
+}
+
+.demo-banner__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 34px;
+  padding-block: 6px;
+  text-align: center;
+}
+
+.demo-banner__inner svg {
+  flex-shrink: 0;
+}

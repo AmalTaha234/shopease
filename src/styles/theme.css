@@ -1,0 +1,63 @@
+/*
+  Design tokens = the shared "ingredients" of the ShopEase look,
+  taken from the UI designs in /designs. Change a value here and it
+  updates everywhere it is used.
+*/
+:root {
+  /* Brand colours */
+  --color-primary: #1550d6;        /* main blue: buttons, links, active nav */
+  --color-primary-hover: #0f3fae;
+  --color-primary-dark: #0b2a6f;   /* headings */
+  --color-primary-soft: #e8f0ff;   /* light blue backgrounds */
+  --color-accent: #ea580c;         /* brand orange: logo, large highlights, decorative bars */
+  --color-accent-strong: #cc4a0b;  /* darker orange behind WHITE text (buttons, badge) — 4.6:1 contrast */
+  --color-accent-hover: #a93d09;
+  --color-accent-soft: #fff1e6;
+
+  /* Neutral colours */
+  --color-text: #1f2937;
+  --color-text-muted: #4b5563;
+  --color-heading: var(--color-primary-dark);
+  --color-border: #e5e7eb;
+  --color-border-strong: #cbd5e1;
+  --color-surface: #ffffff;        /* cards, header, footer */
+  --color-page: #ffffff;           /* page background */
+  --color-subtle: #f3f6fc;         /* trust strip, soft panels */
+
+  /* Feedback colours */
+  --color-success: #15803d;
+  --color-danger: #b91c1c;
+  --color-warning-soft: #fff7ed;
+  --color-focus: #f59e0b;          /* keyboard focus outline */
+
+  /* Typography (system fonts: fast, no external downloads) */
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-heading: var(--font-body);
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+
+  /* Spacing scale (4px steps) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Shapes & depth */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+
+  /* Layout */
+  --container-max: 1200px;
+  --header-height: 72px;
+}

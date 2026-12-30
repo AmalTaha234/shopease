@@ -1,0 +1,80 @@
+.promo {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  overflow: hidden;
+  min-height: 200px;
+  border-radius: var(--radius-lg);
+  /* Diagonal split like the design: dark blue on the left, light blue on the right */
+  background: linear-gradient(110deg, #0b3fb8 0%, var(--color-primary) 56%, #dce9ff 56.2%, #eef4ff 100%);
+}
+
+.promo__content {
+  padding: var(--space-6) var(--space-7);
+  color: #fff;
+}
+
+.promo__eyebrow {
+  font-weight: 700;
+  font-size: var(--text-lg);
+}
+
+.promo__title {
+  margin-top: var(--space-1);
+  color: #fff;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+}
+
+.promo__highlight {
+  color: #ffb27a;
+}
+
+.promo__text {
+  margin-top: var(--space-2);
+  opacity: 0.95;
+}
+
+.promo__btn {
+  margin-top: var(--space-4);
+}
+
+.promo__visual {
+  position: relative;
+  align-self: stretch;
+  min-height: 180px;
+}
+
+.promo__img {
+  position: absolute;
+  height: auto;
+  filter: drop-shadow(0 10px 14px rgba(15, 23, 42, 0.18));
+}
+
+.promo__img--back {
+  left: 12%;
+  bottom: -26px;
+  width: 52%;
+}
+
+.promo__img--front {
+  left: 42%;
+  bottom: -30px;
+  width: 52%;
+}
+
+@media (max-width: 767px) {
+  .promo {
+    grid-template-columns: 1fr;
+    background: linear-gradient(110deg, #0b3fb8 0%, var(--color-primary) 100%);
+  }
+
+  .promo__content {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .promo__visual {
+    display: none;
+  }
+}

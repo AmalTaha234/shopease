@@ -1,0 +1,29 @@
+.not-found {
+  padding-block: var(--space-8);
+  text-align: center;
+}
+
+.not-found__code {
+  font-size: clamp(4rem, 12vw, 7rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.not-found__title {
+  margin-top: var(--space-3);
+  font-size: var(--text-2xl);
+}
+
+.not-found__text {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.not-found__actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
